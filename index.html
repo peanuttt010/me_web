@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vinka Nurwidya Rizky — Profil & Portofolio Mahasiswa Teknik Informatika</title>
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        theme: {
+                            50: 'var(--theme-50)',
+                            100: 'var(--theme-100)',
+                            200: 'var(--theme-200)',
+                            400: 'var(--theme-400)',
+                            500: 'var(--theme-500)',
+                            600: 'var(--theme-600)',
+                            700: 'var(--theme-700)',
+                        },
+                        cream: '#FFFBF9',
+                        plum: '#161118',
+                        plumCard: '#211924'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Variabel Tema Default: Rose Blush */
+        :root {
+            --theme-50: #fff1f5;
+            --theme-100: #ffe4ec;
+            --theme-200: #fecdd9;
+            --theme-400: #fb7196;
+            --theme-500: #f43f72;
+            --theme-600: #e11d58;
+            --theme-700: #be1247;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            transition: background-color 0.35s ease, color 0.35s ease;
+        }
+
+        h1, h2, .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Bingkai Lengkung (Arch Frame) */
+        .arch-frame {
+            border-radius: 9999px 9999px 2rem 2rem;
+        }
+
+        /* Animasi Halus */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .animate-fade-up {
+            animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .animate-float {
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(244, 63, 114, 0.25);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(244, 63, 114, 0.45);
+        }
+    </style>
+</head>
+<body class="bg-cream text-stone-800 dark:bg-plum dark:text-stone-100 antialiased selection:bg-theme-500 selection:text-white">
+
+    <!-- Input File Tersembunyi untuk Upload Foto Profil Sendiri -->
+    <input type="file" id="profile-photo-upload" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)">
+
+    <!-- Dekorasi Organik Latar Belakang -->
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+        <div class="absolute -top-28 -right-24 w-[28rem] h-[28rem] rounded-full bg-theme-200/40 dark:bg-theme-600/10 blur-3xl transition-colors duration-500"></div>
+        <div class="absolute top-1/2 -left-32 w-[24rem] h-[24rem] rounded-full bg-theme-100/60 dark:bg-purple-900/15 blur-3xl transition-colors duration-500"></div>
+    </div>
+
+    <!-- 1. Navigasi (Header) -->
+    <header class="sticky top-0 z-40 w-full backdrop-blur-lg bg-cream/80 dark:bg-plum/80 border-b border-theme-100/80 dark:border-white/10 transition-colors">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+            <!-- Brand / Nama -->
+            <a href="#" class="flex items-center gap-3 group min-w-0">
+                <div id="nav-logo-initial" class="w-10 h-10 rounded-2xl bg-gradient-to-br from-theme-400 to-theme-600 text-white font-display font-bold text-xl flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform flex-shrink-0">
+                    V
+                </div>
+                <div class="truncate">
+                    <span id="nav-logo-name" class="font-display font-bold text-base sm:text-lg tracking-tight text-stone-900 dark:text-white block leading-none truncate">
+                        Vinka Nurwidya Rizky
+                    </span>
+                    <span class="text-[11px] text-theme-600 dark:text-theme-400 font-medium tracking-wide block mt-0.5 truncate">Informatics Engineering • UMPO</span>
+                </div>
+            </a>
+
+            <!-- Menu Navigasi Desktop -->
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-stone-600 dark:text-stone-300">
+                <a href="#tentang" class="hover:text-theme-600 dark:hover:text-theme-400 transition-colors">Tentang</a>
+                <a href="#keahlian" class="hover:text-theme-600 dark:hover:text-theme-400 transition-colors">Keahlian</a>
+                <a href="#portofolio" class="hover:text-theme-600 dark:hover:text-theme-400 transition-colors">Portofolio</a>
+                <a href="#kontak" class="hover:text-theme-600 dark:hover:text-theme-400 transition-colors">Kontak</a>
+            </nav>
+
+            <!-- Tombol Aksi Header -->
+            <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0">
+                <!-- Tombol Edit Profil -->
+                <button onclick="openCustomizer()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-theme-50 text-theme-700 hover:bg-theme-100 dark:bg-white/10 dark:text-theme-400 dark:hover:bg-white/15 border border-theme-200/70 dark:border-white/10 transition-all shadow-sm">
+                    <i data-lucide="wand-2" class="w-4 h-4"></i>
+                    <span>Edit Profil</span>
+                </button>
+
+                <!-- Toggle Dark/Light Mode -->
+                <button id="theme-toggle" onclick="toggleTheme()" class="p-2.5 rounded-full text-stone-600 hover:text-theme-600 hover:bg-theme-50 dark:text-stone-300 dark:hover:text-theme-400 dark:hover:bg-white/10 transition-colors" aria-label="Ganti Tema">
+                    <i id="theme-icon-dark" data-lucide="moon" class="w-5 h-5 hidden"></i>
+                    <i id="theme-icon-light" data-lucide="sun" class="w-5 h-5"></i>
+                </button>
+
+                <!-- Tombol Menu Mobile -->
+                <button onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-full text-stone-600 hover:bg-theme-50 dark:text-stone-300 dark:hover:bg-white/10" aria-label="Menu">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Navigasi Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-theme-100 dark:border-white/10 bg-cream dark:bg-plum px-4 py-4 space-y-2">
+            <a href="#tentang" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-2xl text-sm font-medium text-stone-700 dark:text-stone-200 hover:bg-theme-50 dark:hover:bg-white/10">Tentang Saya</a>
+            <a href="#keahlian" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-2xl text-sm font-medium text-stone-700 dark:text-stone-200 hover:bg-theme-50 dark:hover:bg-white/10">Keahlian</a>
+            <a href="#portofolio" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-2xl text-sm font-medium text-stone-700 dark:text-stone-200 hover:bg-theme-50 dark:hover:bg-white/10">Portofolio</a>
+            <a href="#kontak" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-2xl text-sm font-medium text-stone-700 dark:text-stone-200 hover:bg-theme-50 dark:hover:bg-white/10">Kontak</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2. Hero Section -->
+        <section class="pt-12 pb-20 sm:pt-20 sm:pb-28">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col-reverse lg:flex-row items-center gap-12 lg:gap-16">
+                    <!-- Konten Teks Hero -->
+                    <div class="flex-1 text-center lg:text-left animate-fade-up">
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/85 dark:bg-white/5 border border-theme-200/80 dark:border-white/10 text-theme-700 dark:text-theme-400 text-xs sm:text-sm font-medium mb-5 shadow-sm backdrop-blur-sm">
+                            <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                            <span id="hero-campus-badge">Universitas Muhammadiyah Ponorogo • Ponorogo, Jawa Timur</span>
+                        </div>
+
+                        <h1 class="text-3xl sm:text-5xl lg:text-[3.4rem] font-bold tracking-tight text-stone-900 dark:text-white leading-[1.15] mb-3">
+                            Hai, Saya <span id="hero-name" class="italic text-theme-600 dark:text-theme-400">Vinka Nurwidya Rizky</span>
+                        </h1>
+
+                        <p id="hero-role" class="text-lg sm:text-xl font-semibold text-stone-700 dark:text-stone-200 mb-4">
+                            Mahasiswa Teknik Informatika
+                        </p>
+
+                        <p id="hero-bio" class="text-base text-stone-600 dark:text-stone-300 max-w-xl mx-auto lg:mx-0 leading-relaxed mb-8">
+                            Mahasiswi Teknik Informatika di Universitas Muhammadiyah Ponorogo yang antusias mengeksplorasi Web Development, UI/UX Design, dan inovasi teknologi digital yang estetik serta bermanfaat bagi masyarakat.
+                        </p>
+
+                        <!-- Tombol CTA -->
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 mb-8">
+                            <a href="#portofolio" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-theme-600 hover:bg-theme-700 text-white font-semibold text-sm shadow-lg shadow-theme-600/25 hover:-translate-y-0.5 transition-all">
+                                <span>Lihat Portofolio</span>
+                                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                            </a>
+                            <a href="#kontak" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white/90 dark:bg-plumCard text-stone-800 dark:text-stone-100 hover:bg-theme-50 dark:hover:bg-white/10 border border-theme-200/80 dark:border-white/10 font-semibold text-sm transition-all">
+                                <span>Hubungi Saya</span>
+                                <i data-lucide="heart" class="w-4 h-4 text-theme-500"></i>
+                            </a>
+                        </div>
+
+                        <!-- Ikon Media Sosial -->
+                        <div class="flex items-center justify-center lg:justify-start gap-3">
+                            <a id="social-ig-link" href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-white dark:bg-plumCard border border-theme-100 dark:border-white/10 flex items-center justify-center text-stone-600 dark:text-stone-300 hover:text-theme-600 dark:hover:text-theme-400 hover:border-theme-400 hover:-translate-y-0.5 transition-all shadow-sm" title="Instagram">
+                                <i data-lucide="instagram" class="w-4 h-4"></i>
+                            </a>
+                            <a id="social-github-link" href="https://github.com" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-white dark:bg-plumCard border border-theme-100 dark:border-white/10 flex items-center justify-center text-stone-600 dark:text-stone-300 hover:text-theme-600 dark:hover:text-theme-400 hover:border-theme-400 hover:-translate-y-0.5 transition-all shadow-sm" title="GitHub">
+                                <i data-lucide="github" class="w-4 h-4"></i>
+                            </a>
+                            <a id="social-linkedin-link" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-white dark:bg-plumCard border border-theme-100 dark:border-white/10 flex items-center justify-center text-stone-600 dark:text-stone-300 hover:text-theme-600 dark:hover:text-theme-400 hover:border-theme-400 hover:-translate-y-0.5 transition-all shadow-sm" title="LinkedIn">
+                                <i data-lucide="linkedin" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Bingkai Lengkung (Arch Frame) Foto / Avatar Profil -->
+                    <div class="relative flex-shrink-0 animate-fade-up">
+                        <!-- Lingkaran Dekoratif Belakang -->
+                        <div class="absolute -inset-3 arch-frame border-2 border-dashed border-theme-300/70 dark:border-theme-500/30 rotate-3 pointer-events-none"></div>
+
+                        <div class="w-64 h-80 sm:w-72 sm:h-[22rem] arch-frame p-2.5 bg-gradient-to-b from-theme-200 via-theme-100 to-white dark:from-theme-500/30 dark:via-plumCard dark:to-plumCard shadow-2xl relative">
+                            <div id="hero-avatar-container" onclick="triggerPhotoUpload()" title="Klik untuk ganti foto profil" class="cursor-pointer w-full h-full arch-frame overflow-hidden bg-theme-50 dark:bg-plum flex items-center justify-center relative group">
+                                <!-- Foto Upload / Avatar SVG / URL akan dirender di sini -->
+                            </div>
+
+                            <!-- Tombol Kamera Estetik di Sudut Bingkai untuk Ganti Foto Langsung -->
+                            <button type="button" onclick="triggerPhotoUpload()" title="Ganti Foto Profil dari Perangkat" class="absolute bottom-3 right-3 w-11 h-11 rounded-full bg-theme-600 hover:bg-theme-700 text-white shadow-lg shadow-theme-600/30 border-2 border-white dark:border-plumCard flex items-center justify-center hover:scale-105 active:scale-95 transition-all z-10">
+                                <i data-lucide="camera" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+
+                        <!-- Floating Badge Dekoratif 1 (Kiri Bawah) -->
+                        <div class="animate-float absolute -bottom-3 -left-4 sm:-left-8 bg-white/95 dark:bg-plumCard/95 backdrop-blur-md px-4 py-2.5 rounded-3xl shadow-xl border border-theme-100 dark:border-white/10 flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-full bg-theme-100 dark:bg-theme-500/20 text-theme-600 dark:text-theme-400 flex items-center justify-center">
+                                <i data-lucide="code-2" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <p class="text-[11px] text-stone-500 dark:text-stone-400">Program Studi</p>
+                                <p class="text-xs font-bold text-stone-900 dark:text-white">Teknik Informatika</p>
+                            </div>
+                        </div>
+
+                        <!-- Floating Badge Dekoratif 2 (Kanan Atas) -->
+                        <div class="absolute top-6 -right-3 sm:-right-6 bg-white/95 dark:bg-plumCard/95 backdrop-blur-md px-3.5 py-2 rounded-full shadow-lg border border-theme-100 dark:border-white/10 flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                            <span id="hero-location-badge" class="text-xs font-semibold text-stone-700 dark:text-stone-200">Ponorogo, Jatim</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Bagian Tentang Saya & Akademik -->
+        <section id="tentang" class="py-16 sm:py-24 bg-white/70 dark:bg-plumCard/40 border-y border-theme-100/80 dark:border-white/5 backdrop-blur-sm">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <!-- Kolom Cerita Singkat -->
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-theme-600 dark:text-theme-400">
+                            <i data-lucide="flower-2" class="w-4 h-4"></i>
+                            <span>Tentang Saya</span>
+                        </div>
+                        <h2 class="text-3xl sm:text-4xl font-bold text-stone-900 dark:text-white leading-snug">
+                            Memadukan Logika Pemrograman dengan Keindahan Desain Visual
+                        </h2>
+                        <p class="text-stone-600 dark:text-stone-300 leading-relaxed text-base">
+                            Halo! Saya <strong class="text-stone-900 dark:text-white">Vinka Nurwidya Rizky</strong>, seorang mahasiswi Teknik Informatika di <strong class="text-stone-900 dark:text-white">Universitas Muhammadiyah Ponorogo</strong>. Saya memiliki ketertarikan mendalam pada pengembangan antarmuka web modern, perancangan pengalaman pengguna (UI/UX), serta membangun sistem informasi yang rapi dan mudah digunakan.
+                        </p>
+                        <p class="text-stone-600 dark:text-stone-300 leading-relaxed text-base">
+                            Bagi saya, teknologi tidak hanya soal barisan kode di balik layar, tetapi juga tentang bagaimana menciptakan solusi digital yang ramah, estetik, dan memberi dampak positif bagi penggunanya.
+                        </p>
+
+                        <!-- Tag Minat / Fokus -->
+                        <div class="pt-2">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-stone-500 dark:text-stone-400 mb-3">Fokus Belajar & Minat</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-theme-50 dark:bg-white/5 text-theme-700 dark:text-theme-400 border border-theme-200/60 dark:border-white/10">💻 Web Development</span>
+                                <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-theme-50 dark:bg-white/5 text-theme-700 dark:text-theme-400 border border-theme-200/60 dark:border-white/10">🎨 UI/UX Design</span>
+                                <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-theme-50 dark:bg-white/5 text-theme-700 dark:text-theme-400 border border-theme-200/60 dark:border-white/10">🗄️ Basis Data</span>
+                                <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-theme-50 dark:bg-white/5 text-theme-700 dark:text-theme-400 border border-theme-200/60 dark:border-white/10">✨ Digital Creativity</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kolom Kartu Informasi Akademik & Ringkas -->
+                    <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="p-6 rounded-3xl bg-cream dark:bg-plumCard border border-theme-100 dark:border-white/10 shadow-sm">
+                            <div class="w-10 h-10 rounded-2xl bg-theme-100 dark:bg-theme-500/20 text-theme-600 dark:text-theme-400 flex items-center justify-center mb-4">
+                                <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+                            </div>
+                            <p class="text-xs text-stone-500 dark:text-stone-400">Perguruan Tinggi</p>
+                            <p id="about-campus" class="text-sm font-bold text-stone-900 dark:text-white mt-0.5 leading-snug">Universitas Muhammadiyah Ponorogo</p>
+                        </div>
+
+                        <div class="p-6 rounded-3xl bg-cream dark:bg-plumCard border border-theme-100 dark:border-white/10 shadow-sm">
+                            <div class="w-10 h-10 rounded-2xl bg-theme-100 dark:bg-theme-500/20 text-theme-600 dark:text-theme-400 flex items-center justify-center mb-4">
+                                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                            </div>
+                            <p class="text-xs text-stone-500 dark:text-stone-400">Domisili</p>
+                            <p id="about-location" class="text-sm font-bold text-stone-900 dark:text-white mt-0.5">Ponorogo, Jawa Timur</p>
+                        </div>
+
+                        <div class="p-6 rounded-3xl bg-cream dark:bg-plumCard border border-theme-100 dark:border-white/10 shadow-sm">
+                            <div class="w-10 h-10 rounded-2xl bg-theme-100 dark:bg-theme-500/20 text-theme-600 dark:text-theme-400 flex items-center justify-center mb-4">
+                                <i data-lucide="laptop" class="w-5 h-5"></i>
+                            </div>
+                            <p class="text-xs text-stone-500 dark:text-stone-400">Bidang Keahlian</p>
+                            <p class="text-sm font-bold text-stone-900 dark:text-white mt-0.5">Frontend & UI/UX</p>
+                        </div>
+
+                        <div class="p-6 rounded-3xl bg-cream dark:bg-plumCard border border-theme-100 dark:border-white/10 shadow-sm">
+                            <div class="w-10 h-10 rounded-2xl bg-theme-100 dark:bg-theme-500/20 text-theme-600 dark:text-theme-400 flex items-center justify-center mb-4">
+                                <i data-lucide="sparkles" class="w-5 h-5"></i>
+                            </div>
+                            <p class="text-xs text-stone-500 dark:text-stone-400">Status</p>
+                            <p class="text-sm font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">Siap Berkolaborasi</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Bagian Keahlian (Skills Teknik Informatika) -->
+        <section id="keahlian" class="py-16 sm:py-24">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                    <span class="text-xs font-bold uppercase tracking-widest text-theme-600 dark:text-theme-400">Kompetensi & Keahlian</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-stone-900 dark:text-white mt-2">
+                        Kemampuan Teknis & Kreatif
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Skill 1: Web Development -->
+                    <div class="p-7 rounded-3xl bg-white/90 dark:bg-plumCard border border-theme-100 dark:border-white/10 shadow-sm hover:shadow-xl hover:shadow-theme-500/5 hover:-translate-y-1 transition-all group">
+                        <div class="w-12 h-12 rounded-2xl bg-theme-50 dark:bg-theme-500/15 text-theme-600 dark:text-theme-400 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                            <i data-lucide="globe" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-stone-900 dark:text-white mb-2">Web Development</h3>
+                        <p class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed mb-4">
+                            Membangun antarmuka website responsif, modern, dan interaktif dengan struktur kode yang bersih.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-theme-50 dark:bg-white/5 text-theme-700 dark:text-theme-400">HTML5</span>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-theme-50 dark:bg-white/5 text-theme-700 dark:text-theme-400">CSS & Tailwind</span>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-theme-50 dark:bg-white/5 text-theme-700 dark:text-theme-400">JavaScript</span>
+                        </div>
+                    </div>
+
+                    <!-- Skill 2: UI/UX Design -->
+                    <div class="p-7 rounded-3xl bg-white/90 dark:bg-plumCard border border-theme-100 dark:border-white/10 shadow-sm hover:shadow-xl hover:shadow-theme-500/5 hover:-translate-y-1 transition-all group">
+                        <div class="w-12 h-12 rounded-2xl bg-theme-50 dark:bg-theme-500/15 text-theme-600 dark:text-theme-400 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                            <i data-lucide="figma" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-stone-900 dark:text-white mb-2">UI/UX Design</h3>
+                        <p class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed mb-4">
+                            Merancang wireframe, prototipe interaktif, serta sistem desain aplikasi yang intuitif dan estetik.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-theme-50 dark:bg-white/5 text-theme-700 dark:text-theme-400">Figma</span>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-theme-50 dark:bg-white/5 text-theme-700 dark:text-theme-400">Prototyping</span>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-theme-50 dark:bg-white/5 text-theme-700 dark:text-theme-400">Wireframe</span>
+                        </div>
+                    </div>
+
+                    <!-- Skill 3: Pemrograman & Algoritma -->
+                    <div class="p-7 rounded-3xl bg-white/90 dark:bg-plumCard border border-theme-100 dark:border-white/10 shadow-sm hover:shadow-xl hover:shadow-theme-500/5 hover:-translate-y-1 transition-all group">
+                        <div class="w-12 h-12 rounded-2xl bg-theme-50 dark:bg-theme-500/15 text-theme-600 dark:text-theme-400 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                            <i data-lucide="terminal" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-stone-900 dark:text-white mb-2">Pemrograman</h3>
+                        <p class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed mb-4">
+                            Memahami struktur data, logika algoritma, dan pemrograman berorientasi objek untuk solusi perangkat lunak.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-theme-50 dark:bg-white/5 text-theme-700 dark:text-theme-400">Python</span>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-theme-50 dark:bg-white/5 text-theme-700 dark:text-theme-400">Java</span>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-theme-50 dark:bg-white/5 text-theme-700 dark:text-theme-400">PHP</span>
+                        </div>
+                    </div>
+
+                    <!-- Skill 4: Basis Data & Kolaborasi -->
+                    <div class="p-7 rounded-3xl bg-white/90 dark:bg-plumCard border border-theme-100 dark:border-white/10 shadow-sm hover:shadow-xl hover:shadow-theme-500/5 hover:-translate-y-1 transition-all group">
+                        <div class="w-12 h-12 rounded-2xl bg-theme-50 dark:bg-theme-500/15 text-theme-600 dark:text-theme-400 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                            <i data-lucide="database" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-stone-900 dark:text-white mb-2">Basis Data & Tim</h3>
+                        <p class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed mb-4">
+                            Perancangan skema database relasional, manajemen versi kode, serta komunikasi tim yang efektif.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-theme-50 dark:bg-white/5 text-theme-700 dark:text-theme-400">MySQL</span>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-theme-50 dark:bg-white/5 text-theme-700 dark:text-theme-400">Git & GitHub</span>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-theme-50 dark:bg-white/5 text-theme-700 dark:text-theme-400">Problem Solving</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Portofolio Interaktif Mahasiswa IT -->
+        <section id="portofolio" class="py-16 sm:py-24 bg-white/70 dark:bg-plumCard/40 border-y border-theme-100/80 dark:border-white/5 backdrop-blur-sm">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-theme-600 dark:text-theme-400">Karya & Proyek</span>
+                        <h2 class="text-3xl sm:text-4xl font-bold text-stone-900 dark:text-white mt-2">
+                            Portofolio Proyek Informatika
+                        </h2>
+                    </div>
+
+                    <!-- Filter Kategori -->
+                    <div class="flex flex-wrap gap-2" id="project-filters">
+                        <button onclick="filterProjects('semua')" data-filter="semua" class="filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-theme-600 text-white shadow-sm transition-all">
+                            Semua
+                        </button>
+                        <button onclick="filterProjects('webdev')" data-filter="webdev" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white dark:bg-plumCard text-stone-700 dark:text-stone-300 border border-theme-100 dark:border-white/10 hover:border-theme-400 transition-all">
+                            Web Dev
+                        </button>
+                        <button onclick="filterProjects('uiux')" data-filter="uiux" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white dark:bg-plumCard text-stone-700 dark:text-stone-300 border border-theme-100 dark:border-white/10 hover:border-theme-400 transition-all">
+                            UI/UX Design
+                        </button>
+                        <button onclick="filterProjects('sistem')" data-filter="sistem" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white dark:bg-plumCard text-stone-700 dark:text-stone-300 border border-theme-100 dark:border-white/10 hover:border-theme-400 transition-all">
+                            Sistem Informasi
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Grid Kartu Proyek -->
+                <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+                    <!-- Dirender via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Bagian Kontak -->
+        <section id="kontak" class="py-16 sm:py-24">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+                    <!-- Info & Salin Email Cepat -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-theme-600 dark:text-theme-400">Mari Terhubung</span>
+                            <h2 class="text-3xl sm:text-4xl font-bold text-stone-900 dark:text-white mt-2">
+                                Tertarik Berdiskusi atau Kolaborasi?
+                            </h2>
+                            <p class="text-stone-600 dark:text-stone-300 mt-3 text-sm sm:text-base leading-relaxed">
+                                Jangan ragu untuk menghubungi saya terkait proyek pengembangan website, desain UI/UX, diskusi akademik Teknik Informatika, maupun kolaborasi kreatif lainnya.
+                            </p>
+                        </div>
+
+                        <!-- Kartu Salin Email Cepat -->
+                        <div class="p-4 rounded-3xl bg-white dark:bg-plumCard border border-theme-100 dark:border-white/10 shadow-sm flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-3.5 min-w-0">
+                                <div class="w-11 h-11 rounded-2xl bg-theme-50 dark:bg-theme-500/15 text-theme-600 dark:text-theme-400 flex items-center justify-center flex-shrink-0">
+                                    <i data-lucide="mail" class="w-5 h-5"></i>
+                                </div>
+                                <div class="truncate">
+                                    <p class="text-xs text-stone-500 dark:text-stone-400">Email Aktif</p>
+                                    <p id="contact-email-display" class="text-sm font-bold text-stone-900 dark:text-white truncate">vinka.rizky@umpo.ac.id</p>
+                                </div>
+                            </div>
+                            <button type="button" onclick="copyEmailAddress()" class="px-3.5 py-2 rounded-2xl text-xs font-semibold bg-theme-50 hover:bg-theme-100 dark:bg-white/10 dark:hover:bg-white/15 text-theme-700 dark:text-theme-400 transition-colors flex items-center gap-1.5 flex-shrink-0" title="Salin alamat email">
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                <span>Salin</span>
+                            </button>
+                        </div>
+
+                        <!-- Kartu Medsos -->
+                        <div class="grid grid-cols-2 gap-3">
+                            <a id="card-ig-link" href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="p-4 rounded-3xl bg-white dark:bg-plumCard border border-theme-100 dark:border-white/10 hover:border-theme-400 transition-all flex items-center gap-3">
+                                <i data-lucide="instagram" class="w-5 h-5 text-theme-600 dark:text-theme-400 flex-shrink-0"></i>
+                                <div class="truncate">
+                                    <p class="text-[11px] text-stone-500 dark:text-stone-400">Instagram</p>
+                                    <p id="display-ig-handle" class="text-xs font-bold text-stone-800 dark:text-stone-100 truncate">@vinkanurwidya</p>
+                                </div>
+                            </a>
+                            <a id="card-github-link" href="https://github.com" target="_blank" rel="noopener noreferrer" class="p-4 rounded-3xl bg-white dark:bg-plumCard border border-theme-100 dark:border-white/10 hover:border-theme-400 transition-all flex items-center gap-3">
+                                <i data-lucide="github" class="w-5 h-5 text-theme-600 dark:text-theme-400 flex-shrink-0"></i>
+                                <div class="truncate">
+                                    <p class="text-[11px] text-stone-500 dark:text-stone-400">GitHub</p>
+                                    <p id="display-github-handle" class="text-xs font-bold text-stone-800 dark:text-stone-100 truncate">@vinkarizky</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Formulir Kontak Interaktif -->
+                    <div class="lg:col-span-7">
+                        <form id="contact-form" onsubmit="handleContactSubmit(event)" class="p-6 sm:p-9 rounded-3xl bg-white/95 dark:bg-plumCard border border-theme-100 dark:border-white/10 shadow-sm space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="sender-name" class="block text-xs font-semibold uppercase tracking-wider text-stone-600 dark:text-stone-300 mb-2">Nama Kamu</label>
+                                    <input type="text" id="sender-name" required placeholder="Tulis nama lengkap..." class="w-full px-4 py-3 rounded-2xl bg-cream dark:bg-plum border border-theme-100 dark:border-white/10 text-stone-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-theme-400 transition-all">
+                                </div>
+                                <div>
+                                    <label for="sender-email" class="block text-xs font-semibold uppercase tracking-wider text-stone-600 dark:text-stone-300 mb-2">Email Kamu</label>
+                                    <input type="email" id="sender-email" required placeholder="nama@email.com" class="w-full px-4 py-3 rounded-2xl bg-cream dark:bg-plum border border-theme-100 dark:border-white/10 text-stone-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-theme-400 transition-all">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="sender-message" class="block text-xs font-semibold uppercase tracking-wider text-stone-600 dark:text-stone-300 mb-2">Pesan atau Topik Diskusi</label>
+                                <textarea id="sender-message" rows="4" required placeholder="Tuliskan pesan, ide kolaborasi, atau sapaan hangatmu di sini..." class="w-full px-4 py-3 rounded-2xl bg-cream dark:bg-plum border border-theme-100 dark:border-white/10 text-stone-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-theme-400 transition-all resize-none"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-theme-600 hover:bg-theme-700 text-white font-semibold text-sm shadow-lg shadow-theme-600/20 transition-all">
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                                <span>Kirim Pesan</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-8 border-t border-theme-100/80 dark:border-white/10 bg-white/50 dark:bg-plum">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-stone-500 dark:text-stone-400">
+            <p>&copy; 2026 <span id="footer-name" class="font-display font-bold text-stone-800 dark:text-stone-200">Vinka Nurwidya Rizky</span> • Teknik Informatika UMPO</p>
+            <p>Dibuat dengan estetika & kode ✨</p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast-notification" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="px-5 py-3.5 rounded-2xl bg-stone-900 dark:bg-white text-white dark:text-stone-900 shadow-2xl flex items-center gap-3 text-sm font-medium">
+            <span class="w-6 h-6 rounded-full bg-theme-500 text-white flex items-center justify-center flex-shrink-0">
+                <i data-lucide="check" class="w-3.5 h-3.5"></i>
+            </span>
+            <span id="toast-message">Berhasil!</span>
+        </div>
+    </div>
+
+    <!-- Modal Detail Proyek -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-950/60 backdrop-blur-sm">
+        <div class="bg-cream dark:bg-plumCard border border-theme-100 dark:border-white/10 rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl animate-fade-up">
+            <div id="modal-project-banner" class="h-48 w-full relative flex items-center justify-center p-6">
+                <button onclick="closeProjectModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/25 hover:bg-black/45 text-white flex items-center justify-center backdrop-blur-md transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+                <div id="modal-project-icon" class="w-16 h-16 rounded-3xl bg-white/25 backdrop-blur-md text-white flex items-center justify-center shadow-lg">
+                </div>
+            </div>
+            <div class="p-6 sm:p-8">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                    <span id="modal-project-category" class="px-3.5 py-1 rounded-full text-xs font-semibold bg-theme-50 dark:bg-theme-500/15 text-theme-700 dark:text-theme-400">
+                        Kategori
+                    </span>
+                    <span id="modal-project-year" class="text-xs text-stone-500 dark:text-stone-400 font-medium">2026</span>
+                </div>
+                <h3 id="modal-project-title" class="font-display text-2xl font-bold text-stone-900 dark:text-white mb-3">
+                    Judul Proyek
+                </h3>
+                <p id="modal-project-desc" class="text-sm sm:text-base text-stone-600 dark:text-stone-300 leading-relaxed mb-5">
+                    Deskripsi lengkap proyek.
+                </p>
+                <div class="mb-6">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-stone-500 dark:text-stone-400 mb-2">Teknologi & Tools</p>
+                    <div id="modal-project-tags" class="flex flex-wrap gap-2"></div>
+                </div>
+                <div class="flex justify-end gap-3">
+                    <button onclick="closeProjectModal()" class="px-5 py-2.5 rounded-full text-sm font-medium bg-stone-100 hover:bg-stone-200 dark:bg-white/10 dark:hover:bg-white/15 text-stone-700 dark:text-stone-200 transition-colors">
+                        Tutup
+                    </button>
+                    <a href="#kontak" onclick="closeProjectModal()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold bg-theme-600 hover:bg-theme-700 text-white transition-colors">
+                        <span>Diskusikan Proyek</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Live Customizer Drawer (Panel Samping Edit Profil) -->
+    <div id="customizer-backdrop" onclick="closeCustomizer()" class="fixed inset-0 z-50 hidden bg-stone-950/50 backdrop-blur-xs transition-opacity"></div>
+    <aside id="customizer-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-cream dark:bg-plumCard border-l border-theme-100 dark:border-white/10 shadow-2xl transform translate-x-full transition-transform duration-300 ease-out flex flex-col">
+        <!-- Header Drawer -->
+        <div class="px-6 py-5 border-b border-theme-100 dark:border-white/10 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-2xl bg-theme-100 dark:bg-theme-500/20 text-theme-600 dark:text-theme-400 flex items-center justify-center">
+                    <i data-lucide="wand-2" class="w-4 h-4"></i>
+                </div>
+                <div>
+                    <h3 class="font-display text-lg font-bold text-stone-900 dark:text-white leading-tight">Edit Profil Langsung</h3>
+                    <p class="text-[11px] text-stone-500 dark:text-stone-400">Otomatis tersimpan di perangkat</p>
+                </div>
+            </div>
+            <button onclick="closeCustomizer()" class="p-2 rounded-full text-stone-400 hover:text-stone-800 dark:hover:text-white hover:bg-theme-50 dark:hover:bg-white/10 transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Isi Form Drawer -->
+        <div class="p-6 overflow-y-auto flex-1 space-y-5">
+            <!-- Upload Foto Sendiri dari Perangkat -->
+            <div class="p-4 rounded-3xl bg-white dark:bg-plum border border-theme-100 dark:border-white/10 space-y-3">
+                <div class="flex items-center justify-between">
+                    <label class="block text-xs font-bold uppercase tracking-wider text-stone-600 dark:text-stone-300">Foto Profil Pribadi</label>
+                    <button type="button" onclick="resetProfilePhoto()" class="text-[11px] font-semibold text-theme-600 dark:text-theme-400 hover:underline">
+                        Reset Foto
+                    </button>
+                </div>
+
+                <!-- Tombol Utama Upload Foto dari Galeri HP / Laptop -->
+                <button type="button" onclick="triggerPhotoUpload()" class="w-full py-3 px-4 rounded-2xl bg-theme-600 hover:bg-theme-700 text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md shadow-theme-600/20 transition-all">
+                    <i data-lucide="image-plus" class="w-4 h-4"></i>
+                    <span>Upload Foto dari Perangkat</span>
+                </button>
+                <p class="text-[11px] text-stone-500 dark:text-stone-400 text-center">
+                    Pilih foto dari galeri HP atau komputer (otomatis dikompres agar ringan & tersimpan permanen).
+                </p>
+
+                <!-- Alternatif: 3 Pilihan Avatar Ilustrasi Cewek -->
+                <div class="pt-2 border-t border-theme-100/70 dark:border-white/10">
+                    <p class="text-[11px] font-medium text-stone-500 dark:text-stone-400 mb-2">Atau pilih avatar ilustrasi alternatif:</p>
+                    <div class="grid grid-cols-3 gap-2.5 mb-2.5">
+                        <button type="button" onclick="selectAvatarPreset('girl1')" data-avatar="girl1" class="avatar-preset-btn p-2 rounded-2xl border-2 border-theme-500 bg-theme-50/50 dark:bg-plumCard flex flex-col items-center gap-1 transition-all">
+                            <div class="w-12 h-12 rounded-full overflow-hidden" id="thumb-girl1"></div>
+                            <span class="text-[10px] font-medium text-stone-700 dark:text-stone-200">Chic Bob</span>
+                        </button>
+                        <button type="button" onclick="selectAvatarPreset('girl2')" data-avatar="girl2" class="avatar-preset-btn p-2 rounded-2xl border-2 border-transparent bg-cream dark:bg-plumCard flex flex-col items-center gap-1 transition-all">
+                            <div class="w-12 h-12 rounded-full overflow-hidden" id="thumb-girl2"></div>
+                            <span class="text-[10px] font-medium text-stone-700 dark:text-stone-200">Hijab Pastel</span>
+                        </button>
+                        <button type="button" onclick="selectAvatarPreset('girl3')" data-avatar="girl3" class="avatar-preset-btn p-2 rounded-2xl border-2 border-transparent bg-cream dark:bg-plumCard flex flex-col items-center gap-1 transition-all">
+                            <div class="w-12 h-12 rounded-full overflow-hidden" id="thumb-girl3"></div>
+                            <span class="text-[10px] font-medium text-stone-700 dark:text-stone-200">Long Wavy</span>
+                        </button>
+                    </div>
+                    <input type="url" id="input-avatar-url" oninput="handleLiveInput()" placeholder="Atau tempel URL foto (https://...)" class="w-full px-3.5 py-2 rounded-xl bg-cream dark:bg-plumCard border border-theme-100 dark:border-white/10 text-stone-900 dark:text-white text-xs focus:outline-none focus:ring-2 focus:ring-theme-400">
+                </div>
+            </div>
+
+            <!-- 4 Pilihan Palet Warna Feminin -->
+            <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400 mb-2">Palet Warna Tema</label>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button type="button" onclick="selectPalette('rose')" data-palette="rose" class="palette-btn flex items-center gap-2.5 p-2.5 rounded-2xl border border-theme-200 bg-white dark:bg-plum text-left transition-all">
+                        <span class="w-5 h-5 rounded-full bg-gradient-to-tr from-rose-500 to-pink-300 flex-shrink-0"></span>
+                        <span class="text-xs font-semibold text-stone-800 dark:text-stone-100">Rose Blush</span>
+                    </button>
+                    <button type="button" onclick="selectPalette('lavender')" data-palette="lavender" class="palette-btn flex items-center gap-2.5 p-2.5 rounded-2xl border border-stone-200 dark:border-white/10 bg-white dark:bg-plum text-left transition-all">
+                        <span class="w-5 h-5 rounded-full bg-gradient-to-tr from-purple-500 to-violet-300 flex-shrink-0"></span>
+                        <span class="text-xs font-semibold text-stone-800 dark:text-stone-100">Soft Lavender</span>
+                    </button>
+                    <button type="button" onclick="selectPalette('sage')" data-palette="sage" class="palette-btn flex items-center gap-2.5 p-2.5 rounded-2xl border border-stone-200 dark:border-white/10 bg-white dark:bg-plum text-left transition-all">
+                        <span class="w-5 h-5 rounded-full bg-gradient-to-tr from-emerald-600 to-teal-300 flex-shrink-0"></span>
+                        <span class="text-xs font-semibold text-stone-800 dark:text-stone-100">Matcha Sage</span>
+                    </button>
+                    <button type="button" onclick="selectPalette('peach')" data-palette="peach" class="palette-btn flex items-center gap-2.5 p-2.5 rounded-2xl border border-stone-200 dark:border-white/10 bg-white dark:bg-plum text-left transition-all">
+                        <span class="w-5 h-5 rounded-full bg-gradient-to-tr from-orange-500 to-amber-300 flex-shrink-0"></span>
+                        <span class="text-xs font-semibold text-stone-800 dark:text-stone-100">Peach Glow</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Input Identitas Real-Time -->
+            <div class="space-y-3.5">
+                <div>
+                    <label for="input-name" class="block text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400 mb-1">Nama Lengkap</label>
+                    <input type="text" id="input-name" oninput="handleLiveInput()" class="w-full px-3.5 py-2.5 rounded-2xl bg-white dark:bg-plum border border-theme-100 dark:border-white/10 text-stone-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-theme-400">
+                </div>
+
+                <div>
+                    <label for="input-role" class="block text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400 mb-1">Status / Program Studi</label>
+                    <input type="text" id="input-role" oninput="handleLiveInput()" class="w-full px-3.5 py-2.5 rounded-2xl bg-white dark:bg-plum border border-theme-100 dark:border-white/10 text-stone-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-theme-400">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="input-campus" class="block text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400 mb-1">Universitas</label>
+                        <input type="text" id="input-campus" oninput="handleLiveInput()" class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-plum border border-theme-100 dark:border-white/10 text-stone-900 dark:text-white text-xs focus:outline-none focus:ring-2 focus:ring-theme-400">
+                    </div>
+                    <div>
+                        <label for="input-location" class="block text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400 mb-1">Lokasi</label>
+                        <input type="text" id="input-location" oninput="handleLiveInput()" class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-plum border border-theme-100 dark:border-white/10 text-stone-900 dark:text-white text-xs focus:outline-none focus:ring-2 focus:ring-theme-400">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="input-bio" class="block text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400 mb-1">Bio Singkat</label>
+                    <textarea id="input-bio" rows="3" oninput="handleLiveInput()" class="w-full px-3.5 py-2.5 rounded-2xl bg-white dark:bg-plum border border-theme-100 dark:border-white/10 text-stone-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-theme-400 resize-none"></textarea>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="input-email" class="block text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400 mb-1">Email</label>
+                        <input type="email" id="input-email" oninput="handleLiveInput()" class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-plum border border-theme-100 dark:border-white/10 text-stone-900 dark:text-white text-xs focus:outline-none focus:ring-2 focus:ring-theme-400">
+                    </div>
+                    <div>
+                        <label for="input-ig" class="block text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400 mb-1">Username IG</label>
+                        <input type="text" id="input-ig" oninput="handleLiveInput()" class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-plum border border-theme-100 dark:border-white/10 text-stone-900 dark:text-white text-xs focus:outline-none focus:ring-2 focus:ring-theme-400">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="input-github" class="block text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400 mb-1">Username GitHub</label>
+                        <input type="text" id="input-github" oninput="handleLiveInput()" class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-plum border border-theme-100 dark:border-white/10 text-stone-900 dark:text-white text-xs focus:outline-none focus:ring-2 focus:ring-theme-400">
+                    </div>
+                    <div>
+                        <label for="input-linkedin" class="block text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400 mb-1">Username LinkedIn</label>
+                        <input type="text" id="input-linkedin" oninput="handleLiveInput()" class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-plum border border-theme-100 dark:border-white/10 text-stone-900 dark:text-white text-xs focus:outline-none focus:ring-2 focus:ring-theme-400">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Drawer -->
+        <div class="px-6 py-4 border-t border-theme-100 dark:border-white/10 flex items-center justify-between gap-3 bg-white/50 dark:bg-plum/50">
+            <button type="button" onclick="resetAllProfile()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold text-stone-600 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-white/10 transition-colors">
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                <span>Reset Semua</span>
+            </button>
+            <button type="button" onclick="closeCustomizer()" class="px-6 py-2.5 rounded-full text-xs font-semibold bg-theme-600 hover:bg-theme-700 text-white shadow-sm transition-colors">
+                Selesai
+            </button>
+        </div>
+    </aside>
+
+    <script>
+        // Kunci localStorage versi baru agar data default Vinka Nurwidya Rizky tampil pertama kali
+        const STORAGE_KEY = 'vinkaUmpoProfileV2';
+
+        // 3 Pilihan Avatar Ilustrasi Perempuan SVG Estetik
+        const avatarSVGs = {
+            girl1: `
+                <svg viewBox="0 0 240 280" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="bg1" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#ffe4ec"/>
+                            <stop offset="100%" stop-color="#fecdd9"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="240" height="280" fill="url(#bg1)"/>
+                    <circle cx="190" cy="55" r="32" fill="#ffffff" fill-opacity="0.45"/>
+                    <circle cx="45" cy="190" r="40" fill="#fb7196" fill-opacity="0.15"/>
+                    <path d="M62 115 C58 60, 182 60, 178 115 C182 155, 168 175, 155 178 L85 178 C72 175, 58 155, 62 115 Z" fill="#2d1e2f"/>
+                    <path d="M45 280 C45 215, 195 215, 195 280 Z" fill="#f43f72"/>
+                    <path d="M92 216 Q120 238 148 216 L142 280 L98 280 Z" fill="#fff1f5"/>
+                    <rect x="104" y="168" width="32" height="48" rx="14" fill="#fcd5ce"/>
+                    <rect x="82" y="84" width="76" height="94" rx="38" fill="#ffe5d9"/>
+                    <path d="M80 116 C82 74, 158 74, 160 116 C148 96, 130 94, 120 106 C108 94, 92 96, 80 116 Z" fill="#2d1e2f"/>
+                    <rect x="142" y="96" width="14" height="4" rx="2" transform="rotate(20 142 96)" fill="#fbbf24"/>
+                    <path d="M94 122 Q102 118 110 122" fill="none" stroke="#4a354f" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M130 122 Q138 118 146 122" fill="none" stroke="#4a354f" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="102" cy="131" r="3.5" fill="#2d1e2f"/>
+                    <circle cx="138" cy="131" r="3.5" fill="#2d1e2f"/>
+                    <circle cx="103.2" cy="129.8" r="1.2" fill="#ffffff"/>
+                    <circle cx="139.2" cy="129.8" r="1.2" fill="#ffffff"/>
+                    <ellipse cx="94" cy="143" rx="7" ry="4" fill="#fb7196" fill-opacity="0.35"/>
+                    <ellipse cx="146" cy="143" rx="7" ry="4" fill="#fb7196" fill-opacity="0.35"/>
+                    <path d="M111 153 Q120 161 129 153" fill="none" stroke="#e11d58" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+            `,
+            girl2: `
+                <svg viewBox="0 0 240 280" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#f3e8ff"/>
+                            <stop offset="100%" stop-color="#fce7f3"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="240" height="280" fill="url(#bg2)"/>
+                    <circle cx="55" cy="60" r="30" fill="#ffffff" fill-opacity="0.5"/>
+                    <path d="M66 125 C66 64, 174 64, 174 125 C178 185, 192 225, 198 280 L42 280 C48 225, 62 185, 66 125 Z" fill="#d8b4fe"/>
+                    <path d="M78 125 C78 78, 162 78, 162 125 C162 168, 144 190, 120 190 C96 190, 78 168, 78 125 Z" fill="#c084fc"/>
+                    <rect x="84" y="92" width="72" height="88" rx="36" fill="#ffe5d9"/>
+                    <path d="M78 152 Q120 198 162 152 C164 185, 145 215, 120 218 C95 215, 76 185, 78 152 Z" fill="#e9d5ff"/>
+                    <path d="M96 124 Q103 120 110 124" fill="none" stroke="#581c87" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M130 124 Q137 120 144 124" fill="none" stroke="#581c87" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="103" cy="133" r="3.4" fill="#3b0764"/>
+                    <circle cx="137" cy="133" r="3.4" fill="#3b0764"/>
+                    <circle cx="104" cy="131.8" r="1.2" fill="#ffffff"/>
+                    <circle cx="138" cy="131.8" r="1.2" fill="#ffffff"/>
+                    <ellipse cx="95" cy="144" rx="6.5" ry="3.8" fill="#f43f72" fill-opacity="0.3"/>
+                    <ellipse cx="145" cy="144" rx="6.5" ry="3.8" fill="#f43f72" fill-opacity="0.3"/>
+                    <path d="M112 154 Q120 161 128 154" fill="none" stroke="#db2777" stroke-width="2.4" stroke-linecap="round"/>
+                </svg>
+            `,
+            girl3: `
+                <svg viewBox="0 0 240 280" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="bg3" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#ffedd5"/>
+                            <stop offset="100%" stop-color="#ffe4e6"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="240" height="280" fill="url(#bg3)"/>
+                    <path d="M58 115 C54 55, 186 55, 182 115 C190 175, 185 235, 175 265 L65 265 C55 235, 50 175, 58 115 Z" fill="#4a2c2a"/>
+                    <path d="M46 280 C46 216, 194 216, 194 280 Z" fill="#fb923c"/>
+                    <rect x="104" y="168" width="32" height="48" rx="14" fill="#fcd5ce"/>
+                    <rect x="82" y="84" width="76" height="94" rx="38" fill="#ffe5d9"/>
+                    <path d="M80 124 C80 72, 120 72, 120 96 C120 72, 160 72, 160 124 C154 96, 134 90, 120 102 C106 90, 86 96, 80 124 Z" fill="#4a2c2a"/>
+                    <circle cx="102" cy="132" r="12" fill="none" stroke="#9a3412" stroke-width="2"/>
+                    <circle cx="138" cy="132" r="12" fill="none" stroke="#9a3412" stroke-width="2"/>
+                    <line x1="114" y1="132" x2="126" y2="132" stroke="#9a3412" stroke-width="2"/>
+                    <circle cx="102" cy="132" r="3" fill="#2d1e2f"/>
+                    <circle cx="138" cy="132" r="3" fill="#2d1e2f"/>
+                    <ellipse cx="93" cy="145" rx="6.5" ry="3.5" fill="#fb7185" fill-opacity="0.35"/>
+                    <ellipse cx="147" cy="145" rx="6.5" ry="3.5" fill="#fb7185" fill-opacity="0.35"/>
+                    <path d="M112 154 Q120 161 128 154" fill="none" stroke="#e11d48" stroke-width="2.4" stroke-linecap="round"/>
+                </svg>
+            `
+        };
+
+        // 4 Palet Warna Feminin
+        const palettes = {
+            rose: {
+                50: '#fff1f5', 100: '#ffe4ec', 200: '#fecdd9',
+                400: '#fb7196', 500: '#f43f72', 600: '#e11d58', 700: '#be1247'
+            },
+            lavender: {
+                50: '#faf5ff', 100: '#f3e8ff', 200: '#e9d5ff',
+                400: '#c084fc', 500: '#a855f7', 600: '#9333ea', 700: '#7e22ce'
+            },
+            sage: {
+                50: '#f2f8f5', 100: '#e0efe7', 200: '#c2dfd0',
+                400: '#5ba885', 500: '#3d8b68', 600: '#2d6f52', 700: '#255943'
+            },
+            peach: {
+                50: '#fff7ed', 100: '#ffedd5', 200: '#fed7aa',
+                400: '#fb923c', 500: '#f97316', 600: '#ea580c', 700: '#c2410c'
+            }
+        };
+
+        // Data Portofolio Proyek Mahasiswa Teknik Informatika
+        const projectsData = [
+            {
+                id: 1,
+                title: "Sistem Informasi Akademik & KRS Web",
+                category: "sistem",
+                categoryLabel: "Sistem Informasi",
+                year: "2026",
+                shortDesc: "Aplikasi web pengelolaan kartu rencana studi, jadwal kuliah, dan pemantauan nilai mahasiswa yang terstruktur.",
+                fullDesc: "Dirancang sebagai proyek sistem informasi untuk mempermudah proses pengisian KRS, pengecekan prasyarat mata kuliah, serta rekapitulasi indeks prestasi mahasiswa secara real-time menggunakan arsitektur database relasional.",
+                gradient: "from-rose-400 via-pink-400 to-fuchsia-400",
+                icon: "database",
+                tags: ["HTML/Tailwind", "PHP", "MySQL", "ERD Design"]
+            },
+            {
+                id: 2,
+                title: "UI/UX Aplikasi Jelajah Wisata Ponorogo",
+                category: "uiux",
+                categoryLabel: "UI/UX Design",
+                year: "2026",
+                shortDesc: "Prototipe aplikasi mobile panduan destinasi wisata budaya, kuliner khas, dan agenda seni di Ponorogo.",
+                fullDesc: "Perancangan antarmuka aplikasi wisata daerah dengan pendekatan user-centered design. Dilengkapi fitur peta interaktif destinasi lokal, informasi jadwal pertunjukan Reog Ponorogo, serta rekomendasi kuliner khas.",
+                gradient: "from-purple-400 via-violet-400 to-indigo-400",
+                icon: "figma",
+                tags: ["Figma", "User Research", "Wireframing", "Interactive Prototype"]
+            },
+            {
+                id: 3,
+                title: "Portal Web Himpunan Mahasiswa IT",
+                category: "webdev",
+                categoryLabel: "Web Dev",
+                year: "2025",
+                shortDesc: "Website profil organisasi mahasiswa lengkap dengan informasi kegiatan, pendaftaran workshop, dan galeri.",
+                fullDesc: "Membangun website responsif untuk publikasi informasi seminar teknologi, pendaftaran pelatihan pemrograman, serta arsip dokumentasi kegiatan mahasiswa Teknik Informatika.",
+                gradient: "from-amber-400 via-orange-400 to-rose-400",
+                icon: "globe",
+                tags: ["HTML5", "Tailwind CSS", "JavaScript", "Responsive UI"]
+            },
+            {
+                id: 4,
+                title: "Smart Task & Study Planner",
+                category: "webdev",
+                categoryLabel: "Web Dev",
+                year: "2025",
+                shortDesc: "Aplikasi web pengatur jadwal belajar, pengingat deadline tugas kuliah, dan timer fokus Pomodoro.",
+                fullDesc: "Aplikasi produktivitas berbasis web yang membantu mahasiswa mengelola daftar tugas praktikum, menghitung progres belajar mingguan, serta menyimpan catatan secara lokal di browser.",
+                gradient: "from-emerald-400 via-teal-400 to-cyan-400",
+                icon: "sparkles",
+                tags: ["JavaScript ES6", "LocalStorage", "UI Design", "Web App"]
+            }
+        ];
+
+        // Profil Default Vinka Nurwidya Rizky
+        const defaultProfile = {
+            name: "Vinka Nurwidya Rizky",
+            role: "Mahasiswa Teknik Informatika",
+            campus: "Universitas Muhammadiyah Ponorogo",
+            location: "Ponorogo, Jawa Timur",
+            bio: "Mahasiswi Teknik Informatika di Universitas Muhammadiyah Ponorogo yang antusias mengeksplorasi Web Development, UI/UX Design, dan inovasi teknologi digital yang estetik serta bermanfaat bagi masyarakat.",
+            email: "vinka.rizky@umpo.ac.id",
+            ig: "@vinkanurwidya",
+            github: "@vinkarizky",
+            linkedin: "vinka-nurwidya-rizky",
+            palette: "rose",
+            avatarPreset: "girl2",
+            avatarUrl: "",
+            uploadedPhotoData: "" // Menyimpan foto sendiri hasil kompresi Canvas (Base64 Data URL)
+        };
+
+        let currentProfile = { ...defaultProfile };
+
+        // Terapkan Palet Warna
+        function applyPalette(key) {
+            const p = palettes[key] || palettes.rose;
+            const root = document.documentElement;
+            Object.keys(p).forEach(shade => {
+                root.style.setProperty(`--theme-${shade}`, p[shade]);
+            });
+            currentProfile.palette = key;
+
+            document.querySelectorAll('.palette-btn').forEach(btn => {
+                if (btn.dataset.palette === key) {
+                    btn.classList.add('border-theme-500', 'ring-2', 'ring-theme-400/30');
+                    btn.classList.remove('border-stone-200', 'dark:border-white/10');
+                } else {
+                    btn.classList.remove('border-theme-500', 'ring-2', 'ring-theme-400/30');
+                    btn.classList.add('border-stone-200', 'dark:border-white/10');
+                }
+            });
+        }
+
+        function selectPalette(key) {
+            applyPalette(key);
+            saveProfileToStorage();
+        }
+
+        // Trigger Input File untuk Upload Foto Sendiri
+        function triggerPhotoUpload() {
+            const fileInput = document.getElementById('profile-photo-upload');
+            fileInput.value = "";
+            fileInput.click();
+        }
+
+        // Proses Upload & Kompresi Gambar dengan HTML5 Canvas (maks 600px)
+        function handlePhotoUpload(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+
+            if (!file.type.startsWith('image/')) {
+                showToast("Harap pilih file gambar yang valid (JPG, PNG, WebP).");
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const MAX_DIM = 600;
+                    let width = img.width;
+                    let height = img.height;
+
+                    if (width > height) {
+                        if (width > MAX_DIM) {
+                            height = Math.round((height * MAX_DIM) / width);
+                            width = MAX_DIM;
+                        }
+                    } else {
+                        if (height > MAX_DIM) {
+                            width = Math.round((width * MAX_DIM) / height);
+                            height = MAX_DIM;
+                        }
+                    }
+
+                    const canvas = document.createElement('canvas');
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+
+                    // Kompresi optimal JPEG 0.85 agar hemat kuota localStorage
+                    const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.85);
+
+                    currentProfile.uploadedPhotoData = compressedDataUrl;
+                    currentProfile.avatarUrl = "";
+                    const urlInput = document.getElementById('input-avatar-url');
+                    if (urlInput) urlInput.value = "";
+
+                    renderHeroAvatar();
+                    updateAvatarPresetUI();
+                    saveProfileToStorage();
+                    showToast("Foto profil berhasil diganti & tersimpan! ✨");
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Render Foto / Avatar ke Arch Frame Hero
+        function renderHeroAvatar() {
+            const container = document.getElementById('hero-avatar-container');
+            const hoverOverlay = `
+                <div class="absolute inset-0 bg-stone-950/35 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center text-white p-4 text-center">
+                    <i data-lucide="camera" class="w-6 h-6 mb-1"></i>
+                    <span class="text-xs font-semibold">Ganti Foto</span>
+                </div>
+            `;
+
+            if (currentProfile.uploadedPhotoData && currentProfile.uploadedPhotoData.trim() !== "") {
+                container.innerHTML = `
+                    <img src="${currentProfile.uploadedPhotoData}" alt="${currentProfile.name}" class="w-full h-full object-cover">
+                    ${hoverOverlay}
+                `;
+            } else if (currentProfile.avatarUrl && currentProfile.avatarUrl.trim() !== "") {
+                container.innerHTML = `
+                    <img src="${currentProfile.avatarUrl}" alt="${currentProfile.name}" onerror="this.onerror=null; currentProfile.avatarUrl=''; renderHeroAvatar();" class="w-full h-full object-cover">
+                    ${hoverOverlay}
+                `;
+            } else {
+                const svg = avatarSVGs[currentProfile.avatarPreset] || avatarSVGs.girl2;
+                container.innerHTML = `${svg}${hoverOverlay}`;
+            }
+
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+        }
+
+        function selectAvatarPreset(preset) {
+            currentProfile.avatarPreset = preset;
+            currentProfile.uploadedPhotoData = "";
+            currentProfile.avatarUrl = "";
+            document.getElementById('input-avatar-url').value = "";
+            updateAvatarPresetUI();
+            renderHeroAvatar();
+            saveProfileToStorage();
+        }
+
+        function resetProfilePhoto() {
+            currentProfile.uploadedPhotoData = "";
+            currentProfile.avatarUrl = "";
+            currentProfile.avatarPreset = defaultProfile.avatarPreset;
+            document.getElementById('input-avatar-url').value = "";
+            updateAvatarPresetUI();
+            renderHeroAvatar();
+            saveProfileToStorage();
+            showToast("Foto profil dikembalikan ke avatar default.");
+        }
+
+        function updateAvatarPresetUI() {
+            const hasCustomPhoto = Boolean(currentProfile.uploadedPhotoData || currentProfile.avatarUrl);
+            document.querySelectorAll('.avatar-preset-btn').forEach(btn => {
+                if (!hasCustomPhoto && btn.dataset.avatar === currentProfile.avatarPreset) {
+                    btn.classList.add('border-theme-500', 'bg-theme-50/70');
+                    btn.classList.remove('border-transparent');
+                } else {
+                    btn.classList.remove('border-theme-500', 'bg-theme-50/70');
+                    btn.classList.add('border-transparent');
+                }
+            });
+        }
+
+        // Terapkan Semua Data Profil ke Halaman
+        function applyProfileToUI() {
+            const name = currentProfile.name || defaultProfile.name;
+            document.getElementById('nav-logo-initial').textContent = name.charAt(0).toUpperCase();
+            document.getElementById('nav-logo-name').textContent = name;
+            document.getElementById('hero-name').textContent = name;
+            document.getElementById('hero-role').textContent = currentProfile.role;
+            document.getElementById('hero-bio').textContent = currentProfile.bio;
+            document.getElementById('hero-campus-badge').textContent = `${currentProfile.campus} • ${currentProfile.location}`;
+            document.getElementById('hero-location-badge').textContent = currentProfile.location;
+            document.getElementById('about-campus').textContent = currentProfile.campus;
+            document.getElementById('about-location').textContent = currentProfile.location;
+            document.getElementById('contact-email-display').textContent = currentProfile.email;
+            document.getElementById('footer-name').textContent = name;
+            document.title = `${name} — Profil & Portofolio ${currentProfile.role}`;
+
+            // Update Medsos
+            const igClean = currentProfile.ig.replace('@', '');
+            const githubClean = currentProfile.github.replace('@', '');
+            const linkedinClean = currentProfile.linkedin.replace(/^\/+|\/+$/g, '');
+
+            document.getElementById('display-ig-handle').textContent = currentProfile.ig.startsWith('@') ? currentProfile.ig : `@${currentProfile.ig}`;
+            document.getElementById('display-github-handle').textContent = currentProfile.github.startsWith('@') ? currentProfile.github : `@${currentProfile.github}`;
+            document.getElementById('social-ig-link').href = `https://instagram.com/${igClean}`;
+            document.getElementById('card-ig-link').href = `https://instagram.com/${igClean}`;
+            document.getElementById('social-github-link').href = `https://github.com/${githubClean}`;
+            document.getElementById('card-github-link').href = `https://github.com/${githubClean}`;
+            document.getElementById('social-linkedin-link').href = `https://linkedin.com/in/${linkedinClean}`;
+
+            applyPalette(currentProfile.palette);
+            renderHeroAvatar();
+            updateAvatarPresetUI();
+        }
+
+        function saveProfileToStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(currentProfile));
+            } catch (err) {
+                console.error("Gagal menyimpan ke localStorage:", err);
+                showToast("Ukuran foto terlalu besar untuk disimpan di browser.");
+            }
+        }
+
+        // Live Input dari Customizer Drawer
+        function handleLiveInput() {
+            currentProfile.name = document.getElementById('input-name').value;
+            currentProfile.role = document.getElementById('input-role').value;
+            currentProfile.campus = document.getElementById('input-campus').value;
+            currentProfile.location = document.getElementById('input-location').value;
+            currentProfile.bio = document.getElementById('input-bio').value;
+            currentProfile.email = document.getElementById('input-email').value;
+            currentProfile.ig = document.getElementById('input-ig').value;
+            currentProfile.github = document.getElementById('input-github').value;
+            currentProfile.linkedin = document.getElementById('input-linkedin').value;
+
+            const newUrl = document.getElementById('input-avatar-url').value.trim();
+            if (newUrl !== currentProfile.avatarUrl) {
+                currentProfile.avatarUrl = newUrl;
+                if (newUrl !== "") {
+                    currentProfile.uploadedPhotoData = "";
+                }
+            }
+
+            applyProfileToUI();
+            saveProfileToStorage();
+        }
+
+        // Kontrol Customizer Drawer
+        function openCustomizer() {
+            document.getElementById('input-name').value = currentProfile.name;
+            document.getElementById('input-role').value = currentProfile.role;
+            document.getElementById('input-campus').value = currentProfile.campus;
+            document.getElementById('input-location').value = currentProfile.location;
+            document.getElementById('input-bio').value = currentProfile.bio;
+            document.getElementById('input-email').value = currentProfile.email;
+            document.getElementById('input-ig').value = currentProfile.ig;
+            document.getElementById('input-github').value = currentProfile.github;
+            document.getElementById('input-linkedin').value = currentProfile.linkedin;
+            document.getElementById('input-avatar-url').value = currentProfile.avatarUrl || "";
+
+            document.getElementById('customizer-backdrop').classList.remove('hidden');
+            document.getElementById('customizer-drawer').classList.remove('translate-x-full');
+        }
+
+        function closeCustomizer() {
+            document.getElementById('customizer-backdrop').classList.add('hidden');
+            document.getElementById('customizer-drawer').classList.add('translate-x-full');
+        }
+
+        function resetAllProfile() {
+            currentProfile = { ...defaultProfile };
+            localStorage.removeItem(STORAGE_KEY);
+            applyProfileToUI();
+            openCustomizer();
+            showToast("Semua data dikembalikan ke profil awal ✨");
+        }
+
+        // Render Portofolio
+        function renderProjects(filter = 'semua') {
+            const grid = document.getElementById('projects-grid');
+            const filtered = filter === 'semua'
+                ? projectsData
+                : projectsData.filter(p => p.category === filter);
+
+            grid.innerHTML = filtered.map(project => `
+                <article onclick="openProjectModal(${project.id})" class="cursor-pointer group rounded-3xl bg-cream dark:bg-plumCard border border-theme-100 dark:border-white/10 overflow-hidden shadow-sm hover:shadow-xl hover:shadow-theme-500/10 hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                    <div class="h-52 w-full bg-gradient-to-br ${project.gradient} p-6 flex flex-col justify-between relative overflow-hidden">
+                        <div class="absolute -right-8 -bottom-8 w-36 h-36 rounded-full bg-white/15 blur-xl group-hover:scale-125 transition-transform duration-500"></div>
+                        <div class="flex items-center justify-between">
+                            <span class="px-3.5 py-1 rounded-full text-xs font-semibold bg-white/25 text-white backdrop-blur-md">
+                                ${project.categoryLabel}
+                            </span>
+                            <span class="w-9 h-9 rounded-full bg-white/25 text-white backdrop-blur-md flex items-center justify-center group-hover:bg-white group-hover:text-stone-900 transition-colors">
+                                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                            </span>
+                        </div>
+                        <div class="w-12 h-12 rounded-2xl bg-white/25 backdrop-blur-md text-white flex items-center justify-center shadow-md">
+                            <i data-lucide="${project.icon}" class="w-6 h-6"></i>
+                        </div>
+                    </div>
+
+                    <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-display text-xl sm:text-2xl font-bold text-stone-900 dark:text-white group-hover:text-theme-600 dark:group-hover:text-theme-400 transition-colors mb-2">
+                                ${project.title}
+                            </h3>
+                            <p class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed mb-4">
+                                ${project.shortDesc}
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 pt-2">
+                            ${project.tags.map(tag => `
+                                <span class="px-3 py-1 rounded-full text-[11px] font-medium bg-white dark:bg-white/5 border border-theme-100 dark:border-white/10 text-stone-600 dark:text-stone-300">
+                                    ${tag}
+                                </span>
+                            `).join('')}
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        function filterProjects(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.className = "filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-theme-600 text-white shadow-sm transition-all";
+                } else {
+                    btn.className = "filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white dark:bg-plumCard text-stone-700 dark:text-stone-300 border border-theme-100 dark:border-white/10 hover:border-theme-400 transition-all";
+                }
+            });
+            renderProjects(category);
+        }
+
+        // Modal Detail Proyek
+        function openProjectModal(id) {
+            const project = projectsData.find(p => p.id === id);
+            if (!project) return;
+
+            document.getElementById('modal-project-banner').className = `h-48 w-full relative flex items-center justify-center p-6 bg-gradient-to-br ${project.gradient}`;
+            document.getElementById('modal-project-icon').innerHTML = `<i data-lucide="${project.icon}" class="w-8 h-8"></i>`;
+            document.getElementById('modal-project-category').textContent = project.categoryLabel;
+            document.getElementById('modal-project-year').textContent = project.year;
+            document.getElementById('modal-project-title').textContent = project.title;
+            document.getElementById('modal-project-desc').textContent = project.fullDesc;
+            document.getElementById('modal-project-tags').innerHTML = project.tags.map(tag => `
+                <span class="px-3 py-1 rounded-full text-xs font-medium bg-theme-50 dark:bg-white/10 text-theme-700 dark:text-theme-400">${tag}</span>
+            `).join('');
+
+            const modal = document.getElementById('project-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeProjectModal() {
+            const modal = document.getElementById('project-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Salin Email Cepat
+        function copyEmailAddress() {
+            const emailText = currentProfile.email;
+            const tempInput = document.createElement('input');
+            tempInput.value = emailText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast(`Email "${emailText}" berhasil disalin!`);
+        }
+
+        // Toast Notification
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3500);
+        }
+
+        // Form Kontak
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            e.target.reset();
+            showToast("Pesanmu terkirim ke Vinka! Terima kasih ✨");
+        }
+
+        // Dark / Light Mode Switch
+        function toggleTheme() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('vinkaThemeMode', isDark ? 'dark' : 'light');
+            updateThemeIcons(isDark);
+        }
+
+        function updateThemeIcons(isDark) {
+            const darkIcon = document.getElementById('theme-icon-dark');
+            const lightIcon = document.getElementById('theme-icon-light');
+            if (isDark) {
+                lightIcon.classList.remove('hidden');
+                darkIcon.classList.add('hidden');
+            } else {
+                darkIcon.classList.remove('hidden');
+                lightIcon.classList.add('hidden');
+            }
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        // Tutup Modal Proyek saat klik luar
+        window.addEventListener('click', (e) => {
+            const projectModal = document.getElementById('project-modal');
+            if (e.target === projectModal) closeProjectModal();
+        });
+
+        // Inisialisasi Halaman
+        window.addEventListener('DOMContentLoaded', () => {
+            // Render thumbnail avatar preset di drawer
+            document.getElementById('thumb-girl1').innerHTML = avatarSVGs.girl1;
+            document.getElementById('thumb-girl2').innerHTML = avatarSVGs.girl2;
+            document.getElementById('thumb-girl3').innerHTML = avatarSVGs.girl3;
+
+            // Cek tema gelap/terang
+            const savedMode = localStorage.getItem('vinkaThemeMode');
+            const isDark = savedMode === 'dark';
+            if (isDark) document.documentElement.classList.add('dark');
+            updateThemeIcons(isDark);
+
+            // Muat profil tersimpan
+            const savedProfile = localStorage.getItem(STORAGE_KEY);
+            if (savedProfile) {
+                try {
+                    currentProfile = { ...defaultProfile, ...JSON.parse(savedProfile) };
+                } catch (err) {
+                    console.error(err);
+                }
+            }
+
+            applyProfileToUI();
+            renderProjects('semua');
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
